@@ -1,0 +1,2372 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة ليلة الامتحان — الامتحان في جيبك (العلوم)</title>
+  <style>
+    :root {
+      --bg-1: #eef6ff;
+      --bg-2: #f0fdf4;
+      --bg-3: #fefce8;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-2: #2563eb;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      padding: clamp(12px, 3vw, 28px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #e0f2fe, #dcfce7, #fef9c3, #e0e7ff, #ccfbf1);
+      background-size: 400% 400%;
+      animation: gradientFlow 16s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-bubbles span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.45;
+      animation: floatBubble 18s infinite ease-in-out;
+    }
+
+    .bg-bubbles span:nth-child(1) {
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, #7dd3fc, transparent 70%);
+      top: -40px; right: 6%;
+      animation-duration: 19s;
+    }
+
+    .bg-bubbles span:nth-child(2) {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #86efac, transparent 70%);
+      bottom: -60px; left: 4%;
+      animation-duration: 23s;
+      animation-delay: -4s;
+    }
+
+    .bg-bubbles span:nth-child(3) {
+      width: 190px; height: 190px;
+      background: radial-gradient(circle, #fde047, transparent 70%);
+      top: 42%; left: 10%;
+      animation-duration: 15s;
+      animation-delay: -7s;
+    }
+
+    .bg-bubbles span:nth-child(4) {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, #a5b4fc, transparent 70%);
+      bottom: 18%; right: 8%;
+      animation-duration: 21s;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+      33% { transform: translateY(-28px) translateX(18px) scale(1.06); }
+      66% { transform: translateY(18px) translateX(-16px) scale(0.96); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 880px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: clamp(18px, 3vw, 26px);
+      padding: clamp(18px, 4vw, 34px);
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(13, 148, 136, 0.14));
+      color: #0369a1;
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: clamp(12px, 2.5vw, 13.5px);
+      font-weight: 800;
+    }
+
+    .badge-ai {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.8vw, 32px);
+      line-height: 1.3;
+      background: linear-gradient(135deg, #0f172a, #0284c7, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(18px, 3.8vw, 24px);
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-size: clamp(14px, 3vw, 16px);
+    }
+
+    .exam-roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .road-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease;
+    }
+
+    .road-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .road-card .num {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .road-card strong {
+      display: block;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .road-card span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 18px;
+      min-height: 48px;
+      font-size: clamp(14px, 3vw, 16px);
+      font-weight: 800;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+    }
+
+    .btn-resume {
+      background: linear-gradient(135deg, #0d9488, #16a34a);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .btn-warn {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1f1300;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .btn-small {
+      padding: 9px 13px;
+      min-height: 38px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(16px, 3.8vw, 24px);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .q-type-pill {
+      display: inline-block;
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-soft);
+      border: 2px solid #e2e8f0;
+      padding: 13px 15px;
+      min-height: 50px;
+      border-radius: 13px;
+      cursor: pointer;
+      font-size: clamp(14.5px, 3.2vw, 16px);
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-item input[type="radio"] {
+      transform: scale(1.25);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .match-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--card-soft);
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .match-left {
+      font-weight: 800;
+      color: #0369a1;
+      font-size: 15px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-height: 46px;
+      font-size: clamp(14px, 3vw, 15.5px);
+      margin-top: 6px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .progress-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      width: 0%;
+      transition: width 0.28s ease;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .msg-err {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .msg-ok {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .msg-info {
+      background: #f0f9ff;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .link-box {
+      background: #0f172a;
+      color: #7dd3fc;
+      border: 2px dashed #38bdf8;
+      border-radius: 14px;
+      padding: 15px;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+      font-family: "Consolas", monospace;
+      font-size: clamp(12px, 2.8vw, 14px);
+      margin: 14px 0;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .profile-card:hover {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .score-hero {
+      background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+      border: 2px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .score-hero .big-score {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 900;
+      color: #0369a1;
+      margin: 6px 0;
+    }
+
+    .exam-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .review-card.full { border-right: 5px solid #16a34a; }
+    .review-card.half { border-right: 5px solid #f59e0b; }
+    .review-card.zero { border-right: 5px solid #dc2626; }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0369a1;
+      font-weight: 800;
+    }
+
+    .edit-q-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      body { align-items: flex-start; }
+      .grid-3, .grid-2, .match-row { grid-template-columns: 1fr; }
+      .actions-row button, #btn-next-q { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="app">
+    <div class="top-bar">
+      <span class="badge" id="ui-badge">مراجعة ليلة الامتحان • الامتحان في جيبك (العلوم)</span>
+      <span class="badge badge-ai" id="ui-ai-badge">مصحح ذكي لأسئلة علل والمصطلح</span>
+    </div>
+
+    <!-- 1. الشاشة الرئيسية -->
+    <section id="screen-home" class="screen active">
+      <h1>مراجعة ليلة الامتحان — الامتحان في جيبك</h1>
+      <p class="subtitle">
+        تحدي العلوم المتدرج للصف السادس الابتدائي: 5 امتحانات متتالية (5 ثم 10 ثم 15 ثم 20 ثم 25 سؤالًا) بدون كشف الدرجات في المنتصف لعيش أجواء الامتحان الحقيقي، وفي نهاية الامتحان الخامس تحصل على رابطك الخاص لتقييم إجاباتك وحساب درجتك النهائية بدقة.
+      </p>
+
+      <div class="exam-roadmap">
+        <div class="road-card"><span class="num">الامتحان 1</span><strong>5 أسئلة</strong><span>المستوى: سهل</span></div>
+        <div class="road-card"><span class="num">الامتحان 2</span><strong>10 أسئلة</strong><span>المستوى: متوسط</span></div>
+        <div class="road-card"><span class="num">الامتحان 3</span><strong>15 سؤالًا</strong><span>فوق المتوسط</span></div>
+        <div class="road-card"><span class="num">الامتحان 4</span><strong>20 سؤالًا</strong><span>المستوى: صعب</span></div>
+        <div class="road-card"><span class="num">الامتحان 5</span><strong>25 سؤالًا</strong><span>تحدي شامل</span></div>
+      </div>
+
+      <div id="home-active-status"></div>
+
+      <div id="home-main-buttons" class="actions-row"></div>
+
+      <div class="grid-2" style="margin-top: 12px;">
+        <button class="btn-secondary" onclick="showScreen('screen-settings')">الإعدادات</button>
+        <button class="btn-secondary" onclick="openAuthModal('lists')">القوائم والسجلات</button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة تسجيل اسم جديد -->
+    <section id="screen-new-student" class="screen">
+      <h2>ابدأ المذاكرة — تسجيل اسم الطالب</h2>
+      <p class="subtitle">اكتب اسمك الثلاثي كاملًا ليتم حفظ تقدمك في الخمسة امتحانات باسمك:</p>
+
+      <label for="student-name-input">الاسم الثلاثي:</label>
+      <input type="text" id="student-name-input" placeholder="مثال: مازن عمرو محمد" />
+      <div id="new-name-msg"></div>
+
+      <div class="actions-row">
+        <button class="btn-primary" onclick="createStudentAndStart()">ابدأ الامتحان الأول الآن</button>
+        <button class="btn-secondary" onclick="refreshHomeAndShow()">رجوع</button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة اختيار الطالب عند وجود أكثر من اسم (إكمال المذاكرة) -->
+    <section id="screen-select-student" class="screen">
+      <h2>إكمال المذاكرة — اختر اسم الطالب</h2>
+      <p class="subtitle">يوجد أكثر من طالب مسجل على هذا الجهاز، اختر اسمك لإكمال المذاكرة من حيث توقفت:</p>
+
+      <div id="profiles-list-container"></div>
+
+      <div class="actions-row">
+        <button class="btn-primary" onclick="openNewStudentScreen()">+ ابدأ المذاكرة مع اسم جديد</button>
+        <button class="btn-secondary" onclick="refreshHomeAndShow()">رجوع للرئيسية</button>
+      </div>
+    </section>
+
+    <!-- 4. شاشة عرض الامتحان الحالي -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-meta">
+        <strong id="quiz-student-label"></strong>
+        <span class="badge" id="quiz-exam-title-badge"></span>
+        <span class="badge badge-ai" id="quiz-counter-badge"></span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="question-card">
+        <span class="q-type-pill" id="q-type-label"></span>
+        <div id="q-text" style="font-size:clamp(16.5px, 3.6vw, 19.5px); font-weight:800; line-height:1.7;"></div>
+        <div id="q-answer-area"></div>
+      </div>
+
+      <div id="quiz-err-msg"></div>
+
+      <div class="actions-row" style="justify-content: space-between;">
+        <button class="btn-secondary btn-small" onclick="pauseAndGoHome()">حفظ التقدم والعودة للرئيسية (استراحة)</button>
+        <button class="btn-primary" id="btn-next-q" onclick="submitCurrentQuestion()">السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- 5. شاشة الانتقال بين الامتحانات (بدون كشف الدرجة) -->
+    <section id="screen-exam-transition" class="screen">
+      <h2 id="trans-title">تم تسليم إجابات الامتحان بنجاح!</h2>
+      <p class="subtitle" id="trans-desc"></p>
+
+      <div class="msg msg-info">
+        تم حفظ إجاباتك بسرية تامة دون عرض الدرجات الآن للحفاظ على حماس التحدي. يمكنك الانتقال فورًا للامتحان التالي أو أخذ استراحة والعودة بالضغط على «إكمال المذاكرة».
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-primary" id="btn-start-next-exam" onclick="continueToNextExam()">الانتقال للامتحان التالي</button>
+        <button class="btn-secondary" onclick="refreshHomeAndShow()">استراحة والعودة للرئيسية</button>
+      </div>
+    </section>
+
+    <!-- 6. شاشة نهاية الامتحان الخامس وإصدار الرابط -->
+    <section id="screen-finish" class="screen">
+      <h2>أنهيت الخمسة امتحانات بنجاح!</h2>
+      <p class="subtitle">
+        اكتملت رحلتك في 75 سؤالًا متدرجًا في العلوم. تم إنشاء رابطك الخاص الذي يحتوي على إجاباتك ليقوم المصحح الذكي بتقييم جميع الأسئلة (بما فيها أسئلة علل والمصطلح العلمي مع مراعاة الصياغات والأخطاء الإملائية البسيطة) وعرض درجتك النهائية:
+      </p>
+
+      <div class="link-box" id="final-result-link"></div>
+
+      <div class="actions-row">
+        <button class="btn-resume" onclick="copyLinkAndGoHome()">نسخ الرابط والعودة للصفحة الرئيسية</button>
+        <button class="btn-primary" onclick="openFinalLinkNow()">فتح الرابط وعرض النتيجة الآن</button>
+      </div>
+    </section>
+
+    <!-- 7. شاشة عرض الدرجة والتصحيح الذكي من الرابط -->
+    <section id="screen-result-view" class="screen">
+      <h2>تقرير النتيجة والتصحيح الذكي — مراجعة ليلة الامتحان</h2>
+      <div id="result-hero-container"></div>
+      <div id="result-exams-breakdown" class="exam-breakdown-grid"></div>
+      <h3 style="margin: 16px 0 10px; font-size: 18px;">تفاصيل التصحيح الذكي لأسئلتك:</h3>
+      <div id="result-detailed-review"></div>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="clearHashAndGoHome()">العودة للصفحة الرئيسية</button>
+      </div>
+    </section>
+
+    <!-- 8. شاشة الإعدادات -->
+    <section id="screen-settings" class="screen">
+      <h2>الإعدادات</h2>
+      <p class="subtitle">اختر الإجراء المطلوب:</p>
+
+      <div class="grid-3">
+        <button class="btn-warn" onclick="openAuthModal('q-editor')">إعدادات الأسئلة</button>
+        <button class="btn-secondary" onclick="showScreen('screen-language')">اللغة</button>
+        <button class="btn-secondary" onclick="openAuthModal('change-pass')">تغيير الباسوورد</button>
+      </div>
+
+      <div class="actions-row" style="margin-top: 20px;">
+        <button class="btn-danger btn-small" onclick="refreshHomeAndShow()">الرجوع للصفحة الرئيسية</button>
+      </div>
+    </section>
+
+    <!-- 9. شاشة اللغة -->
+    <section id="screen-language" class="screen">
+      <h2>اختيار اللغة / Language</h2>
+      <label for="lang-select">اللغة:</label>
+      <select id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="ar">العربية (Arabic)</option>
+        <option value="en">English</option>
+      </select>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="showScreen('screen-settings')">حفظ والعودة</button>
+      </div>
+    </section>
+
+    <!-- 10. شاشة تحقق الباسوورد -->
+    <section id="screen-auth" class="screen">
+      <h2 id="auth-title">تحقق الباسوورد</h2>
+      <p class="subtitle">أدخل الباسوورد للمتابعة:</p>
+      <input type="password" id="auth-input" placeholder="••••••••" />
+      <div id="auth-msg"></div>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="verifyAuth()">دخول</button>
+        <button class="btn-secondary" onclick="refreshHomeAndShow()">إلغاء</button>
+      </div>
+    </section>
+
+    <!-- 11. شاشة تغيير الباسوورد -->
+    <section id="screen-change-pass" class="screen">
+      <h2>تغيير الباسوورد</h2>
+      <label>الباسوورد الجديد:</label>
+      <input type="password" id="new-pass-input" placeholder="اكتب الباسوورد الجديد" />
+      <label>تأكيد الباسوورد الجديد:</label>
+      <input type="password" id="confirm-pass-input" placeholder="أعد كتابة الباسوورد" />
+      <div id="change-pass-msg"></div>
+      <div class="actions-row">
+        <button class="btn-resume" onclick="updatePassword()">حفظ الباسوورد</button>
+        <button class="btn-secondary" onclick="showScreen('screen-settings')">رجوع</button>
+      </div>
+    </section>
+
+    <!-- 12. شاشة تعديل الأسئلة -->
+    <section id="screen-q-editor" class="screen">
+      <h2>إعدادات الأسئلة (الامتحانات الخمسة)</h2>
+      <p class="subtitle">اختر الامتحان لتعديل نصوص الأسئلة أو الإجابات النموذجية:</p>
+      <div id="editor-container"></div>
+      <div class="actions-row">
+        <button class="btn-resume" onclick="saveEditedExamQuestions()">حفظ التعديلات</button>
+        <button class="btn-danger" onclick="resetDefaultBank()">استعادة أسئلة العلوم الأصلية</button>
+        <button class="btn-secondary" onclick="refreshHomeAndShow()">الصفحة الرئيسية</button>
+      </div>
+      <div id="editor-msg"></div>
+    </section>
+
+    <!-- 13. شاشة القوائم -->
+    <section id="screen-lists" class="screen">
+      <h2>قوائم الطلاب والروابط الخاصة بدرجاتهم</h2>
+      <p class="subtitle">سجل الطلاب المسجلين وحالة تقدمهم وروابط نتائجهم:</p>
+      <div id="lists-table-wrap"></div>
+      <div class="actions-row" style="margin-top: 16px;">
+        <button class="btn-danger btn-small" onclick="clearAllRecords()">مسح السجلات</button>
+        <button class="btn-secondary btn-small" onclick="refreshHomeAndShow()">الرجوع للصفحة الرئيسية</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SECRET_SALT = "SCI_G6_NOV_2026_AI_GRADER";
+    const DEFAULT_PASS = ["8", "4", "2", "6"].join("");
+    const STORAGE_KEYS = {
+      PASS: "sci_g6_pass",
+      BANK: "sci_g6_exams_bank_v1",
+      PROFILES: "sci_g6_profiles_v1",
+      RECORDS: "sci_g6_records_v1",
+      LANG: "sci_g6_lang_v1"
+    };
+
+    // بنك الأسئلة الكامل من ملف "خمس امتحانات علوم متدرجة ومحلولة" (5 + 10 + 15 + 20 + 25 = 75 سؤالًا)
+    const DEFAULT_EXAMS_DATA = [
+      {
+        id: 1,
+        title: "الامتحان الأول (5 أسئلة) — المستوى: سهل",
+        questions: [
+          {
+            type: "mcq",
+            q: "الجزء المسؤول عن امتصاص الماء والأملاح المعدنية من التربة هو:",
+            options: ["الأوراق", "الساق", "الجذور", "الزهرة"],
+            answer: 2
+          },
+          {
+            type: "mcq",
+            q: "يحدث النبض داخل جسم الإنسان نتيجة حركة:",
+            options: ["المعدة", "القلب", "الرئة", "الكلية"],
+            answer: 1
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: عملية حيوية تقوم بها الأوراق الخضراء في النبات لصنع غذائه في وجود ضوء الشمس.",
+            acceptedTerms: ["البناء الضوئي", "عملية البناء الضوئي", "البناء الضوئى", "عملية البناء الضوئى"]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب):",
+            leftItems: ["1- محلول اليود", "2- المثانة البولية"],
+            rightOptions: [
+              "(أ) عضو يخزن البول مؤقتًا لحين طرده خارج الجسم.",
+              "(ب) كاشف كيميائي يتحول إلى الأزرق الداكن عند وجود النشا."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تبدأ معظم السلاسل الغذائية بالنباتات الخضراء.",
+            modelAnswers: [
+              "لأنها كائنات منتجة تصنع غذاءها بنفسها من خلال عملية البناء الضوئي وتعتمد عليها باقي الكائنات الحية المستهلكة في الحصول على الغذاء والطاقة"
+            ],
+            concepts: [
+              ["منتجة", "منتجه", "تصنع غذاءها", "تصنع غذائها", "تصنع الغذاء", "البناء الضوئي", "البناء الضوئى"],
+              ["تعتمد عليها", "الاساسية", "الأساسية", "باقي الكائنات", "المستهلكة", "الغذاء والطاقة"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "الامتحان الثاني (10 أسئلة) — المستوى: متوسط",
+        questions: [
+          {
+            type: "mcq",
+            q: "العملية التي يتحول فيها الماء الزائد داخل النبات إلى بخار ماء ويخرج إلى الهواء تسمى:",
+            options: ["التنفس", "البناء الضوئي", "النتح", "الامتصاص"],
+            answer: 2
+          },
+          {
+            type: "mcq",
+            q: "يعود الدم من خلايا الجسم إلى القلب محملًا بـ:",
+            options: ["الأكسجين فقط", "الفضلات وثاني أكسيد الكربون", "الغذاء المهضوم فقط", "البول"],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "أثناء فترة النهار المشمس يقوم النبات بعملية:",
+            options: ["البناء الضوئي فقط", "التنفس فقط", "البناء الضوئي والتنفس معًا", "إخراج النشا فقط"],
+            answer: 2
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: مسام صغيرة توجد غالبًا على السطح السفلي لأوراق النبات ويخرج من خلالها بخار الماء.",
+            acceptedTerms: ["الثغور", "ثغور", "الثغور النباتية"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: عضوان يقعان أسفل الظهر من الجهة الخلفية يقومان بترشيح وتنقية الدم من الفضلات والماء الزائد.",
+            acceptedTerms: ["الكليتان", "الكلى", "الكليتين", "الكلية"]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — المجموعة الأولى:",
+            leftItems: ["1- الإيثانول", "2- الحالبان"],
+            rightOptions: [
+              "(أ) أنبوبان رفيعان ينقلان البول من الكليتين إلى المثانة.",
+              "(ب) سائل يستخدم لإزالة اللون الأخضر من ورقة النبات."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — المجموعة الثانية:",
+            leftItems: ["3- القفص الصدري (الضلوع)", "4- السيقان في النبات"],
+            rightOptions: [
+              "(جـ) نقل الماء والأملاح من الجذور إلى باقي أجزاء النبات.",
+              "(د) سلسلة من العظام تحيط بالصدر لحماية القلب والرئتين."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: توجد معظم الثغور على السطح السفلي لأوراق النبات.",
+            modelAnswers: [
+              "لإخراج الماء الزائد عن حاجة النبات في صورة بخار ماء خلال عملية النتح وتبادل الغازات دون التعرض المباشر لحرارة الشمس الشديدة فتمنع فقدان كمية مفرطة من الماء"
+            ],
+            concepts: [
+              ["اخراج الماء", "إخراج الماء", "بخار ماء", "النتح", "تبادل الغازات"],
+              ["حرارة الشمس", "الشمس", "تمنع فقدان", "عدم فقدان", "تقليل فقد"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يرسل القلب الدم العائد من الجسم إلى الرئتين.",
+            modelAnswers: [
+              "للتخلص من غاز ثاني أكسيد الكربون والتزود بغاز الأكسجين وتحويل الدم غير المؤكسج إلى دم مؤكسج ليعود للقلب ويضخ لجميع أجزاء الجسم"
+            ],
+            concepts: [
+              ["ثاني اكسيد الكربون", "ثاني أكسيد الكربون", "التخلص من"],
+              ["الاكسجين", "الأكسجين", "مؤكسج", "التزود"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: استخدام الإيثانول في تجربة الكشف عن النشا في أوراق النبات.",
+            modelAnswers: [
+              "لإزالة اللون الأخضر الكلوروفيل من ورقة النبات حتى يصبح لون الورقة باهتًا فيسهل ملاحظة تغير لون محلول اليود إلى الأزرق الداكن عند وجود النشا"
+            ],
+            concepts: [
+              ["ازالة اللون الاخضر", "إزالة اللون الأخضر", "الكلوروفيل", "اللون الاخضر"],
+              ["باهتا", "باهت", "ملاحظة", "محلول اليود", "الازرق الداكن", "الأزرق الداكن"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "الامتحان الثالث (15 سؤالًا) — المستوى: فوق المتوسط",
+        questions: [
+          {
+            type: "mcq",
+            q: "أي المسارات الآتية يمثل المسار الصحيح للفضلات الضارة السائلة داخل الجهاز الإخراجي؟",
+            options: ["مثانة - كلية - حالب", "كلية - حالب - مثانة", "حالب - مثانة - كلية", "كلية - مثانة - حالب"],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "لتليين ورقة النبات وجعلها قابلة للاختبار في بداية تجربة الكشف عن النشا يتم وضعها أولًا في:",
+            options: ["إيثانول بارد", "ماء ساخن", "محلول يود", "ماء مثلج"],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "عند تغطية نبات بأوراقه بكيس بلاستيكي في يوم مشمس، تتكون قطرات ماء داخل الكيس نتيجة:",
+            options: ["سقوط الأمطار", "خروج بخار الماء من الأوراق وتكثفه", "امتصاص الماء من الهواء", "تحول النشا إلى ماء"],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "عند غياب الضوء تمامًا أثناء الليل، يمتص النبات من الهواء غاز:",
+            options: ["الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الهيدروجين"],
+            answer: 0
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: علاقة غذائية توضح انتقال الطاقة من كائن حي إلى آخر في صورة «آكل ومأكول».",
+            acceptedTerms: ["السلسلة الغذائية", "سلسلة غذائية", "السلسله الغذائيه"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: الحركة المنتظمة المستمرة لعضلة القلب أثناء انقباضها وانبساطها لضخ ودفع الدم في الأوعية الدموية.",
+            acceptedTerms: ["ضربات القلب", "النبض", "نبضات القلب", "نبض القلب"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: الصورة التي يخزن فيها النبات السكر الزائد عن حاجته في الأوراق وأجزاء أخرى.",
+            acceptedTerms: ["النشا", "نشا"]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — المجموعة الأولى:",
+            leftItems: ["1- السلسلة الغذائية (عشب - أرنب - ثعبان)", "2- أنبوب كشف الغاز"],
+            rightOptions: [
+              "(أ) أداة تستخدم لتعيين وقياس نسبة غاز معين داخل كيس مغلق.",
+              "(ب) يمثل الأرنب فيها كائنًا مستهلكًا آكلًا للعشب."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — المجموعة الثانية:",
+            leftItems: ["3- اللون الأحمر في مخطط الدورة الدموية", "4- الماء الملون"],
+            rightOptions: [
+              "(جـ) يُستخدم لتتبع ورؤية مسارات انتقال الماء داخل النبات.",
+              "(د) يرمز للدم المؤكسج الغني بغاز الأكسجين."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يُسخن الإيثانول في حمام مائي ساخن ولا يُوضع مباشرة فوق اللهب.",
+            modelAnswers: [
+              "لأنه مادة شديدة الاشتعال قد تشتعل عند تعرضها للهب المباشر وللحفاظ على الأمان والسلامة أثناء إزالة اللون الأخضر"
+            ],
+            concepts: [
+              ["شديدة الاشتعال", "سريعة الاشتعال", "قابل للاشتعال", "يشتعل", "الاشتعال"],
+              ["اللهب المباشر", "النار", "الامان", "الأمان", "السلامة"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تغطية جزء من ورقة النبات بورق الألومنيوم في اليوم السابق لتجربة الكشف عن النشا.",
+            modelAnswers: [
+              "لحجب ضوء الشمس عن هذا الجزء ومنعه من القيام بعملية البناء الضوئي للتأكد من عدم تكون النشا ومقارنته بالجزء المعرض للشمس"
+            ],
+            concepts: [
+              ["حجب ضوء الشمس", "منع ضوء الشمس", "ضوء الشمس", "الضوء"],
+              ["البناء الضوئي", "عدم تكون النشا", "عدم وجود النشا", "مقارنته"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تُعتبر الأرانب والغزلان من الكائنات العشبية (المستهلكة) في السلسلة الغذائية.",
+            modelAnswers: [
+              "لأنها لا تستطيع صنع غذائها بنفسها وتعتمد في غذائها على أكل النباتات والأعشاب الكائنات المنتجة مباشرة"
+            ],
+            concepts: [
+              ["لا تستطيع صنع غذائها", "لا تصنع غذاءها", "غير منتجة"],
+              ["تتغذى على النباتات", "اكل النباتات", "أكل النباتات", "الاعشاب", "الأعشاب", "المنتجة"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يُعد توقف الكليتين عن أداء وظيفتهما خطرًا يهدد صحة الإنسان.",
+            modelAnswers: [
+              "لأنه يؤدي إلى تراكم الفضلات الضارة والمواد السامة والماء الزائد في الدم لعدم ترشيح الدم وتنقيته مما يسبب تسمم الجسم"
+            ],
+            concepts: [
+              ["تراكم الفضلات", "الفضلات", "المواد السامة", "الماء الزائد", "تسمم"],
+              ["ترشيح الدم", "تنقية الدم", "الدم"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: عودة النبات الذابل إلى حالته الطبيعية ونضارته بعد ريه بالماء.",
+            modelAnswers: [
+              "لأن الجذور تمتص الماء وينتقل عبر الساق إلى الأوراق وجميع أجزاء النبات فيستعيد امتلاءه ونضارته"
+            ],
+            concepts: [
+              ["تمتص الماء", "امتصاص الماء", "ينتقل الماء", "انتقال الماء"],
+              ["جميع اجزاء النبات", "جميع أجزاء النبات", "الاوراق", "الأوراق", "الساق", "نضارته"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تنتظم أوراق النبات على الساق بشكل متبادل ولا تتداخل فوق بعضها.",
+            modelAnswers: [
+              "لاستقبال أكبر قدر ممكن من ضوء الشمس اللازم لإتمام عملية البناء الضوئي وصنع الغذاء"
+            ],
+            concepts: [
+              ["ضوء الشمس", "الشمس", "الضوء", "اكبر قدر", "أكبر قدر"],
+              ["البناء الضوئي", "البناء الضوئى", "صنع الغذاء"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "الامتحان الرابع (20 سؤالًا) — المستوى: صعب",
+        questions: [
+          {
+            type: "mcq",
+            q: "وضع نبات في ماء ملون، وبعد عدة ساعات لم يظهر اللون في الأوراق إطلاقًا؛ فأي التفسيرات الآتية هو الأقرب للصواب؟",
+            options: ["حدث النتح بصورة طبيعية", "تعطل أو انسداد أوعية نقل الماء داخل النبات", "زادت كمية بخار الماء", "زاد عدد الثغور"],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "بعد تعرض نبات داخل كيس بلاستيكي مغلق لضوء الشمس عدة ساعات، تكون نسبة غاز ثاني أكسيد الكربون مقارنة بنسبة الأكسجين:",
+            options: ["أقل من", "أكبر من", "تساوي", "ضعف"],
+            answer: 0
+          },
+          {
+            type: "mcq",
+            q: "عند مقارنة نبات بأوراقه وآخر منزوع الأوراق تمامًا داخل كيسين بلاستيكيين في الشمس، نجد أنه:",
+            options: [
+              "تتكون قطرات ماء متساوية في الكيسين",
+              "لا تتكون قطرات في أي منهما",
+              "تتكون قطرات ماء كثيرة في النبات ذي الأوراق فقط",
+              "تتكون قطرات أكثر في منزوع الأوراق"
+            ],
+            answer: 2
+          },
+          {
+            type: "mcq",
+            q: "أي الأعضاء الآتية يقع في الجزء العلوي من التجويف البطني أعلى الأمعاء؟",
+            options: ["القلب", "المثانة البولية", "المعدة", "الرئة اليسرى"],
+            answer: 2
+          },
+          {
+            type: "mcq",
+            q: "عندما تنفخ هواء الزفير داخل كيس به نبات فإنك تمد النبات بغاز:",
+            options: ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين"],
+            answer: 2
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: تدفق الدم بشكل مستمر عبر شبكة الأوعية الدموية من القلب إلى جميع أجزاء الجسم والرئتين وعودته للقلب.",
+            acceptedTerms: ["الدورة الدموية", "الدوره الدمويه", "دورة دموية"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: سائل تنتجه الكليتان يحتوي على الماء الزائد والفضلات الضارة التي يتخلص منها الجسم.",
+            acceptedTerms: ["البول", "بول"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: عملية حيوية مستمرة ليلًا ونهارًا يمتص فيها النبات الأكسجين ويطلق ثاني أكسيد الكربون ليبقى حيًا ونشطًا.",
+            acceptedTerms: ["التنفس في النبات", "التنفس", "عملية التنفس", "تنفس النبات"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: أنابيب ومسارات محددة داخل الساق والأوراق ينتقل خلالها الماء والأملاح من الجذور إلى أعلى النبات.",
+            acceptedTerms: ["أوعية نقل الماء", "اوعية نقل الماء", "أوعية الخشب", "اوعية الخشب", "الخشب"]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — الجهاز الهضمي:",
+            leftItems: ["1- الأمعاء الدقيقة", "2- الأمعاء الغليظة"],
+            rightOptions: [
+              "(أ) تحيط بالأمعاء الدقيقة داخل التجويف البطني.",
+              "(ب) تستكمل هضم الطعام وتمتص العناصر الغذائية لينقلها الدم."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — تجربة الكشف عن النشا:",
+            leftItems: ["3- ورقة نبات حُجب عنها الضوء تمامًا", "4- ورقة نبات معرضة للشمس بعد المعالجة"],
+            rightOptions: [
+              "(جـ) يتحول لون اليود عليها إلى الأزرق الداكن لوجود النشا.",
+              "(د) يظل لون اليود عليها بنيًا مصفرًا لعدم تكون النشا."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — أعضاء الإخراج:",
+            leftItems: ["5- الرئتان في الإخراج", "6- الكليتان في الإخراج"],
+            rightOptions: [
+              "(هـ) تخلصان الجسم من الفضلات السائلة والماء الزائد.",
+              "(و) تخلصان الجسم من غاز ثاني أكسيد الكربون أثناء الزفير."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يزداد معدل نبضات القلب وسرعتها أثناء الجري وممارسة التمرينات الرياضية.",
+            modelAnswers: [
+              "لزيادة حاجة عضلات الجسم إلى الأكسجين والعناصر الغذائية لإنتاج الطاقة اللازمة للحركة وليضخ القلب الدم بسرعة أكبر للعضلات ويخلصها من ثاني أكسيد الكربون"
+            ],
+            concepts: [
+              ["العضلات", "عضلات", "الطاقة", "طاقة"],
+              ["الاكسجين", "الأكسجين", "الغذاء", "العناصر الغذائية", "يضخ الدم"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يطلق النبات غاز الأكسجين أثناء النهار بمعدل أكبر بكثير مما يستهلكه في التنفس.",
+            modelAnswers: [
+              "لأن عملية البناء الضوئي تنشط جدًا في وجود ضوء الشمس نهارًا فيمتص النبات كمية كبيرة من ثاني أكسيد الكربون ويطلق كمية كبيرة من الأكسجين تفوق ما يستهلكه في التنفس"
+            ],
+            concepts: [
+              ["البناء الضوئي", "تنشط", "ضوء الشمس", "نهارا", "نهارًا"],
+              ["يطلق", "كمية كبيرة", "الاكسجين", "الأكسجين", "اكبر", "أكبر"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يختلف تركيب الدم الداخل إلى الكلية عن الدم الخارج منها.",
+            modelAnswers: [
+              "لأن الدم يدخل إلى الكلية محملًا بالفضلات والماء الزائد فتقوم الكلية بترشيحه وتنقيته ليخرج منها دم نقي خالٍ من الفضلات ويعود للجسم"
+            ],
+            concepts: [
+              ["محملا بالفضلات", "الفضلات", "الماء الزائد", "الداخل"],
+              ["ترشيحه", "تنقيته", "نقي", "خال من الفضلات", "الخارج"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تتجمع قطرات ماء داخل الكيس البلاستيكي حول النبات ذي الأوراق بدرجة أكبر من النبات منزوع الأوراق.",
+            modelAnswers: [
+              "لأن النبات ذا الأوراق يحتوي على عدد كبير من الثغور المنتشرة على الأوراق فيقوم بعملية النتح بمعدل أكبر بينما يتوقف النتح تقريبًا عند إزالة الأوراق"
+            ],
+            concepts: [
+              ["الثغور", "الاوراق", "الأوراق"],
+              ["النتح", "بخار الماء", "يتوقف النتح", "منزوع"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: لا تحدث عملية البناء الضوئي في النبات ليلًا بينما تستمر عملية التنفس.",
+            modelAnswers: [
+              "تتوقف عملية البناء الضوئي ليلًا لغياب ضوء الشمس الضروري لإتمامها بينما تستمر عملية التنفس ليلًا ونهارًا لإمداد النبات بالطاقة وضمان بقائه حيًا"
+            ],
+            concepts: [
+              ["غياب ضوء الشمس", "عدم وجود ضوء الشمس", "ضوء الشمس", "الضوء"],
+              ["التنفس", "الطاقة", "يبقى حيا", "بقائه حيا", "ليلًا ونهارًا"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يستطيع الطبيب الاطمئنان على عمل قلبك بمجرد وضع إصبعه برفق على معصم يدك قرب قاعدة الإبهام.",
+            modelAnswers: [
+              "لأن ضربات القلب أثناء ضخ الدم تنتقل عبر الأوعية الدموية الشرايين القريبة من سطح الجلد في المعصم على هيئة نبضات يمكن الإحساس بها وعدها"
+            ],
+            concepts: [
+              ["ضربات القلب", "ضخ الدم", "القلب"],
+              ["الاوعية الدموية", "الأوعية الدموية", "الشرايين", "نبضات", "نبض"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تلون عروق الأوراق والسيقان باللون الأحمر عند وضع جذور نبات في ماء ملون بالأحمر.",
+            modelAnswers: [
+              "بسبب امتصاص الجذور للماء الملون وانتقاله إلى أعلى عبر أوعية ومسارات محددة داخل الساق حتى يصل إلى عروق الأوراق"
+            ],
+            concepts: [
+              ["امتصاص الجذور", "الجذور", "الماء الملون"],
+              ["انتقاله", "اوعية", "أوعية", "مسارات", "الساق", "الاوراق", "الأوراق"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يحتاج القلب إلى الانقباض والانبساط باستمرار دون توقف طوال حياة الإنسان.",
+            modelAnswers: [
+              "لكي يعمل كمضخة تدفع الدم المحمل بالأكسجين والعناصر الغذائية باستمرار إلى جميع خلايا الجسم وتجمع منها ثاني أكسيد الكربون والفضلات"
+            ],
+            concepts: [
+              ["مضخة", "يضخ الدم", "تدفع الدم", "ضخ الدم"],
+              ["الاكسجين", "الأكسجين", "الغذاء", "العناصر الغذائية", "جميع خلايا", "جميع اجزاء"]
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "الامتحان الخامس (25 سؤالًا) — المستوى: تحدي شامل ومتقدم",
+        questions: [
+          {
+            type: "mcq",
+            q: "أي المسارات الآتية يمثل الدورة الصحيحة للدم من القلب إلى الرئتين ثم العودة إلى القلب؟",
+            options: ["القلب - الرئتان - القلب", "القلب - المعدة - الكلية", "الرئة - المعدة - القلب", "الكلية - الرئتان - القلب"],
+            answer: 0
+          },
+          {
+            type: "mcq",
+            q: "في سلسلة غذائية مكونة من (عشب - جرادة - ضفدع - ثعبان - بومة)، إذا اختفت الجرادات فجأة من البيئة فإن أول ما يحدث هو:",
+            options: [
+              "يزداد عدد الضفادع",
+              "يقل غذاء الضفادع وتزداد كمية العشب مؤقتًا",
+              "يموت العشب فورًا",
+              "تتحول الضفادع لكائنات منتجة"
+            ],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "الترتيب الصحيح لخطوات تجربة الكشف عن وجود النشا في ورقة نبات خضراء هو:",
+            options: [
+              "يود - إيثانول - ماء ساخن",
+              "ماء ساخن - إيثانول في حمام مائي - غسل بالماء - محلول يود",
+              "إيثانول على لهب مباشر - ماء بارد - يود",
+              "غسل بالماء - يود - إيثانول"
+            ],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "إذا انسدت جميع الثغور الموجودة على أوراق نبات ما بمادة شمعية، فإن ذلك يؤدي مباشرة إلى:",
+            options: [
+              "زيادة معدل النتح",
+              "توقف خروج بخار الماء وتعطل سحب الماء لأعلى",
+              "زيادة امتصاص ثاني أكسيد الكربون",
+              "زيادة إنتاج النشا"
+            ],
+            answer: 1
+          },
+          {
+            type: "mcq",
+            q: "أي الأعضاء الآتية يوجد منها اثنان، واحد على كل جانب من جانبي العمود الفقري أسفل الظهر؟",
+            options: ["القلب", "المعدة", "الكلية", "المثانة"],
+            answer: 2
+          },
+          {
+            type: "mcq",
+            q: "العامل المشترك الذي يربط بين جميع أعضاء وأجهزة جسم الإنسان وينقل لها الغذاء والأكسجين هو:",
+            options: ["الحالبان", "شبكة الأوعية الدموية والدم", "الأمعاء الغليظة", "الضلوع"],
+            answer: 1
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: كائنات حية تعتمد في غذائها على أكل حيوانات أخرى وتقع في مستويات متقدمة من السلسلة الغذائية.",
+            acceptedTerms: ["الكائنات المستهلكة آكلة اللحوم", "آكلات اللحوم", "اكلات اللحوم", "الكائنات المستهلكة", "المستهلكة آكلة اللحوم"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: غاز ينتج عن عملية تنفس النبات ليلًا ونهارًا، ويحتاجه النبات نهارًا لإتمام عملية البناء الضوئي.",
+            acceptedTerms: ["ثاني أكسيد الكربون", "غاز ثاني أكسيد الكربون", "ثاني اكسيد الكربون", "غاز ثاني اكسيد الكربون"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: عضو عضلي مجوف يقع في التجويف الصدري بين الرئتين ويعمل كمضخة لدفع الدم.",
+            acceptedTerms: ["القلب", "قلب"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: المادة السكرية البسيطة التي يصنعها النبات أولًا كغذاء يمده بالطاقة أثناء البناء الضوئي.",
+            acceptedTerms: ["سكر الجلوكوز", "الجلوكوز", "السكر", "سكر"]
+          },
+          {
+            type: "term",
+            q: "اكتب المصطلح العلمي: كائنات حية قادرة على تحويل الطاقة الضوئية للشمس إلى طاقة كيميائية مختزنة في الغذاء.",
+            acceptedTerms: ["الكائنات المنتجة", "النباتات الخضراء", "المنتجة", "النباتات"]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — تجارب النمو والضوء:",
+            leftItems: ["1- نبات في المعمل مغطى بكيس أسود عدة أيام", "2- نبات في الحديقة معرض لضوء الشمس"],
+            rightOptions: [
+              "(أ) ينمو بشكل جيد وتظل أوراقه خضراء وتحتوي على النشا.",
+              "(ب) تصفر أوراقه ويضعف نموه وقد يموت لعدم القيام بالبناء الضوئي."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — خطوات الكشف عن النشا:",
+            leftItems: ["3- وضع ورقة النبات في ماء ساخن", "4- وضع ورقة النبات في إيثانول دافئ"],
+            rightOptions: [
+              "(جـ) إزالة اللون الأخضر من أنسجة الورقة.",
+              "(د) تليين أنسجة الورقة وتجهيزها للاختبار."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — معدل النبض وتدفق الدم:",
+            leftItems: ["5- نقص كمية الدم بسبب نزيف حاد", "6- ممارسة الجري السريع لمدة 10 دقائق"],
+            rightOptions: [
+              "(هـ) يزداد معدل النبض لتوفير طاقة وأكسجين إضافي للعضلات.",
+              "(و) يقل معدل وصول الأكسجين والعناصر الغذائية لخلايا الجسم."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "match",
+            q: "صل من العمود (أ) ما يناسبه من العمود (ب) — أجزاء النبات:",
+            leftItems: ["7- الجذور في النبات", "8- الثغور في الأوراق"],
+            rightOptions: [
+              "(ز) مخارج لبخار الماء الناتج عن عملية النتح.",
+              "(ح) تثبيت النبات في التربة وامتصاص الماء والأملاح."
+            ],
+            correctMap: [1, 0]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تحول لون ورقة النبات المعرضة للشمس إلى الأزرق الداكن عند إضافة محلول اليود المخفف إليها.",
+            modelAnswers: [
+              "لأن النبات المعرض لضوء الشمس قام بعملية البناء الضوئي وصنع السكر وخزن الزائد منه في صورة نشا ويتحول لون اليود مع النشا إلى الأزرق الداكن"
+            ],
+            concepts: [
+              ["البناء الضوئي", "ضوء الشمس", "صنع"],
+              ["النشا", "نشا", "يتفاعل", "اليود", "الازرق الداكن", "الأزرق الداكن"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: عدم حدوث عملية النتح في نبات أُزيلت جميع أوراقه.",
+            modelAnswers: [
+              "لعدم وجود الأوراق التي تحتوي على الثغور المسؤولة عن إخراج بخار الماء الزائد إلى الهواء الجوي"
+            ],
+            concepts: [
+              ["عدم وجود الاوراق", "عدم وجود الأوراق", "ازالة الاوراق", "إزالة الأوراق", "لا توجد اوراق"],
+              ["الثغور", "بخار الماء", "الماء الزائد"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تقل نسبة غاز ثاني أكسيد الكربون وتزداد نسبة الأكسجين داخل كيس به نبات بعد النفخ فيه وتركه في الشمس.",
+            modelAnswers: [
+              "لأن النبات في وجود ضوء الشمس يقوم بعملية البناء الضوئي بنشاط فيستهلك غاز ثاني أكسيد الكربون الذي زاد من هواء الزفير ويطلق غاز الأكسجين"
+            ],
+            concepts: [
+              ["البناء الضوئي", "ضوء الشمس", "الشمس"],
+              ["يستهلك ثاني اكسيد الكربون", "يمتص ثاني اكسيد الكربون", "يطلق الاكسجين", "يطلق الأكسجين"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: أهمية المثانة البولية في الجهاز الإخراجي للإنسان.",
+            modelAnswers: [
+              "لأنها تعمل كمخزن مؤقت يتجمع فيه البول القادم من الكليتين عبر الحالبين لحين طرده خارج الجسم"
+            ],
+            concepts: [
+              ["تخزن البول", "مخزن", "يتجمع فيه البول", "تجميع البول", "تخزين البول"],
+              ["لحين طرده", "خارج الجسم", "التخلص منه"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يُعتبر الدم وسيلة المواصلات والنقل الأساسية داخل جسم الإنسان.",
+            modelAnswers: [
+              "لأنه ينقل الأكسجين والعناصر الغذائية المهضومة إلى جميع خلايا الجسم لإنتاج الطاقة كما يجمع منها ثاني أكسيد الكربون والفضلات لينقلها لأعضاء الإخراج"
+            ],
+            concepts: [
+              ["ينقل الاكسجين", "ينقل الأكسجين", "العناصر الغذائية", "الغذاء", "خلايا الجسم"],
+              ["يجمع", "ثاني اكسيد الكربون", "الفضلات", "اعضاء الاخراج", "أعضاء الإخراج"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يخزن النبات جزءًا من السكر الذي يصنعه في صورة نشا.",
+            modelAnswers: [
+              "لكي يحتفظ به كغذاء مدخر يستخدمه النبات عند الحاجة إليه في النمو والقيام بالعمليات الحيوية خاصة في فترات غياب الضوء"
+            ],
+            concepts: [
+              ["غذاء مدخر", "يحتفظ به", "يستخدمه", "عند الحاجة", "للنمو", "النمو"],
+              ["العمليات الحيوية", "غياب الضوء", "الليل"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: موت الكائنات آكلة اللحوم إذا اختفت النباتات الخضراء تمامًا من بيئة ما.",
+            modelAnswers: [
+              "لأن اختفاء النباتات الكائنات المنتجة يؤدي لموت الكائنات العشبية لعدم وجود غذاء لها وبالتالي لا تجد الكائنات آكلة اللحوم فرائس تتغذى عليها فتنهار السلسلة الغذائية"
+            ],
+            concepts: [
+              ["موت الكائنات العشبية", "آكلات العشب", "اكلات العشب", "المنتجة"],
+              ["لا تجد غذاء", "فرائس", "تنهار السلسلة", "خلل في السلسلة"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: تقع الرئتان والقلب داخل القفص الصدري بينما تقع الكليتان أسفل الظهر.",
+            modelAnswers: [
+              "يقع القلب والرئتان داخل القفص الصدري لتقوم عظام الضلوع بحمايتهما من الصدمات الخارجية وتقع الكليتان في الجهة الخلفية لتنقية الدم وتصريف البول نحو الحالبين والمثانة"
+            ],
+            concepts: [
+              ["حمايتهما", "الحماية", "الصدمات", "الضلوع"],
+              ["تنقية الدم", "ترشيح الدم", "الفضلات", "الحالبين", "المثانة"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: ضرورة ارتداء القفازات أو الحذر وعدم لمس الماء الساخن والإيثانول مباشرة عند الكشف عن النشا.",
+            modelAnswers: [
+              "لتجنب الإصابة بالحروق من الماء الساخن ولتجنب اشتعال الإيثانول لأنه مادة شديدة الاشتعال عند الاقتراب من مصدر حراري مباشر"
+            ],
+            concepts: [
+              ["الحروق", "حروق", "الماء الساخن"],
+              ["شديدة الاشتعال", "اشتعال", "الايثانول", "الإيثانول"]
+            ]
+          },
+          {
+            type: "why",
+            q: "علل لما يأتي: يتعاون كل من القلب والرئتين والجهاز الهضمي والكليتين معًا للحفاظ على حياة الإنسان.",
+            modelAnswers: [
+              "لأن الجهاز الهضمي يمد الدم بالغذاء والرئتين تزودانه بالأكسجين وتخلصانه من ثاني أكسيد الكربون والكليتين تنقيانه من الفضلات والقلب يضخ هذا الدم لجميع خلايا الجسم"
+            ],
+            concepts: [
+              ["الجهاز الهضمي", "الغذاء", "الرئتين", "الاكسجين", "الأكسجين"],
+              ["الكليتين", "الفضلات", "القلب", "يضخ", "خلايا الجسم"]
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // مصحح الذكاء الاصطناعي المصغر (التسامح الإملائي + تقييم المفاهيم)
+    // =========================================================
+    function normalizeArabic(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, "") // إزالة التشكيل
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // مسافة ليفنشتاين للتسامح مع الأخطاء الإملائية (حرف أو حرفين)
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const matrix = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+      for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return matrix[a.length][b.length];
+    }
+
+    function fuzzyContainsPhrase(normalizedUser, normalizedPhrase) {
+      if (!normalizedPhrase) return false;
+      if (normalizedUser.includes(normalizedPhrase)) return true;
+
+      const userWords = normalizedUser.split(" ").filter(Boolean);
+      const phraseWords = normalizedPhrase.split(" ").filter(Boolean);
+      if (!phraseWords.length || !userWords.length) return false;
+
+      // فحص تطابق كل كلمة من العبارة المفتاحية مع تسامح إملائي
+      let matchedWords = 0;
+      for (const pw of phraseWords) {
+        const maxAllowedTypos = pw.length <= 4 ? 1 : 2;
+        const found = userWords.some((uw) => {
+          if (uw === pw || uw.includes(pw) || pw.includes(uw)) return true;
+          return levenshteinDistance(uw, pw) <= maxAllowedTypos;
+        });
+        if (found) matchedWords++;
+      }
+      return matchedWords === phraseWords.length;
+    }
+
+    function gradeTermQuestion(userText, acceptedTerms) {
+      const nu = normalizeArabic(userText);
+      if (!nu || nu.length < 2) return { earned: 0, status: "zero", note: "لم يتم إدخال إجابة." };
+
+      for (const term of acceptedTerms) {
+        const nt = normalizeArabic(term);
+        if (nu === nt || nu.includes(nt)) {
+          return { earned: 1, status: "full", note: "إجابة صحيحة ومطابقة للمصطلح العلمي." };
+        }
+        const maxTypos = nt.length <= 5 ? 1 : 2;
+        if (levenshteinDistance(nu, nt) <= maxTypos) {
+          return { earned: 1, status: "full", note: "إجابة صحيحة (تم قبول التفاوت الإملائي البسيط)." };
+        }
+      }
+      return { earned: 0, status: "zero", note: `الإجابة غير مطابقة. المصطلح الصحيح: ${acceptedTerms[0]}` };
+    }
+
+    function gradeWhyQuestion(userText, questionObj) {
+      const nu = normalizeArabic(userText);
+      if (!nu || nu.length < 4) {
+        return { earned: 0, status: "zero", note: "إجابة قصيرة جدًا أو فارغة." };
+      }
+
+      const concepts = questionObj.concepts || [];
+      if (!concepts.length) {
+        return { earned: 1, status: "full", note: "تم التقييم." };
+      }
+
+      let hitGroups = 0;
+      for (const group of concepts) {
+        const groupMatched = group.some((synonym) => fuzzyContainsPhrase(nu, normalizeArabic(synonym)));
+        if (groupMatched) hitGroups++;
+      }
+
+      if (hitGroups >= concepts.length) {
+        return {
+          earned: 1,
+          status: "full",
+          note: "إجابة كاملة ودقيقة (استوفى المصحح الذكي جميع عناصر التفسير رغم اختلاف الصياغة)."
+        };
+      }
+      if (hitGroups >= 1) {
+        return {
+          earned: 0.5,
+          status: "half",
+          note: "نصف درجة (0.5): ذكرت جزءًا صحيحًا من السبب العلمي وتنقصه بقية الفكرة."
+        };
+      }
+      return {
+        earned: 0,
+        status: "zero",
+        note: "لم تتضمن الإجابة الفكرة العلمية المطلوبة للتعليل."
+      };
+    }
+
+    function evaluateSingleQuestion(qObj, userAns) {
+      if (qObj.type === "mcq") {
+        const ok = userAns === qObj.answer;
+        return {
+          earned: ok ? 1 : 0,
+          max: 1,
+          status: ok ? "full" : "zero",
+          userDisplay: typeof userAns === "number" ? qObj.options[userAns] : "بدون إجابة",
+          correctDisplay: qObj.options[qObj.answer],
+          note: ok ? "إجابة صحيحة." : "اختيار غير صحيح."
+        };
+      }
+
+      if (qObj.type === "term") {
+        const res = gradeTermQuestion(userAns, qObj.acceptedTerms);
+        return {
+          earned: res.earned,
+          max: 1,
+          status: res.status,
+          userDisplay: userAns || "بدون إجابة",
+          correctDisplay: qObj.acceptedTerms[0],
+          note: res.note
+        };
+      }
+
+      if (qObj.type === "match") {
+        const arr = Array.isArray(userAns) ? userAns : [];
+        let rightCount = 0;
+        const userPairs = [];
+        const correctPairs = [];
+
+        qObj.leftItems.forEach((left, i) => {
+          const chosenIdx = arr[i];
+          const correctIdx = qObj.correctMap[i];
+          if (chosenIdx === correctIdx) rightCount++;
+          userPairs.push(`${left} ← ${typeof chosenIdx === "number" ? qObj.rightOptions[chosenIdx] : "غير محدد"}`);
+          correctPairs.push(`${left} ← ${qObj.rightOptions[correctIdx]}`);
+        });
+
+        const totalPairs = qObj.leftItems.length;
+        const earned = rightCount === totalPairs ? 1 : (rightCount > 0 ? 0.5 : 0);
+        const status = earned === 1 ? "full" : (earned === 0.5 ? "half" : "zero");
+        return {
+          earned,
+          max: 1,
+          status,
+          userDisplay: userPairs.join(" | "),
+          correctDisplay: correctPairs.join(" | "),
+          note: earned === 1 ? "توصيل صحيح بالكامل." : (earned === 0.5 ? "نصف درجة: جزء من التوصيل صحيح." : "التوصيل غير صحيح.")
+        };
+      }
+
+      if (qObj.type === "why") {
+        const res = gradeWhyQuestion(userAns, qObj);
+        return {
+          earned: res.earned,
+          max: 1,
+          status: res.status,
+          userDisplay: userAns || "بدون إجابة",
+          correctDisplay: (qObj.modelAnswers && qObj.modelAnswers[0]) || "",
+          note: res.note
+        };
+      }
+
+      return { earned: 0, max: 1, status: "zero", userDisplay: "", correctDisplay: "", note: "" };
+    }
+
+    // =========================================================
+    // إدارة التخزين والحسابات (تعدد الطلاب + إكمال المذاكرة)
+    // =========================================================
+    function getPassword() {
+      return localStorage.getItem(STORAGE_KEYS.PASS) || DEFAULT_PASS;
+    }
+
+    function setPassword(p) {
+      localStorage.setItem(STORAGE_KEYS.PASS, p);
+    }
+
+    function getExamsBank() {
+      const raw = localStorage.getItem(STORAGE_KEYS.BANK);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(DEFAULT_EXAMS_DATA));
+        return JSON.parse(JSON.stringify(DEFAULT_EXAMS_DATA));
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_EXAMS_DATA));
+      }
+    }
+
+    function setExamsBank(bank) {
+      localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(bank));
+    }
+
+    function getProfiles() {
+      const raw = localStorage.getItem(STORAGE_KEYS.PROFILES);
+      if (!raw) return [];
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProfiles(list) {
+      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(list));
+    }
+
+    function getRecords() {
+      const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+      if (!raw) return [];
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecord(rec) {
+      const list = getRecords();
+      list.push(rec);
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(list));
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const el = document.getElementById(id);
+      if (el) el.classList.add("active");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================
+    // منطق أزرار الصفحة الرئيسية: "ابدأ المذاكرة" -> "إكمال المذاكرة" + "ابدأ المذاكرة مع اسم جديد"
+    // =========================================================
+    let currentProfileId = null;
+
+    function refreshHomeScreen() {
+      const profiles = getProfiles();
+      const inProgressProfiles = profiles.filter((p) => !p.completed);
+      const btnContainer = document.getElementById("home-main-buttons");
+      const statusContainer = document.getElementById("home-active-status");
+
+      if (inProgressProfiles.length === 0) {
+        statusContainer.innerHTML = "";
+        btnContainer.innerHTML = `
+          <button class="btn-primary" style="flex:1;" onclick="openNewStudentScreen()">ابدأ المذاكرة</button>
+        `;
+      } else {
+        const namesPreview = inProgressProfiles
+          .map((p) => `${escapeHtml(p.name)} (الامتحان ${p.examIdx + 1} - سؤال ${p.qIdx + 1})`)
+          .join(" • ");
+        statusContainer.innerHTML = `
+          <div class="msg msg-info" style="margin-bottom: 12px;">
+            يوجد تقدم محفوظ قيد الإكمال: <strong>${namesPreview}</strong>
+          </div>
+        `;
+        btnContainer.innerHTML = `
+          <button class="btn-resume" style="flex:1;" onclick="handleResumeStudyClick()">إكمال المذاكرة</button>
+          <button class="btn-primary" style="flex:1;" onclick="openNewStudentScreen()">ابدأ المذاكرة مع اسم جديد</button>
+        `;
+      }
+    }
+
+    function refreshHomeAndShow() {
+      refreshHomeScreen();
+      showScreen("screen-home");
+    }
+
+    function openNewStudentScreen() {
+      document.getElementById("student-name-input").value = "";
+      document.getElementById("new-name-msg").innerHTML = "";
+      showScreen("screen-new-student");
+    }
+
+    function createStudentAndStart() {
+      const fullName = document.getElementById("student-name-input").value.trim().replace(/\s+/g, " ");
+      const parts = fullName.split(" ").filter(Boolean);
+      if (parts.length < 3) {
+        document.getElementById("new-name-msg").innerHTML =
+          '<div class="msg msg-err">من فضلك اكتب الاسم الثلاثي كاملًا (ثلاثة أسماء على الأقل).</div>';
+        return;
+      }
+
+      const profiles = getProfiles();
+      const newProfile = {
+        id: "stu_" + Date.now(),
+        name: fullName,
+        examIdx: 0,
+        qIdx: 0,
+        answersByExam: [[], [], [], [], []],
+        completed: false,
+        updatedAt: new Date().toLocaleString("ar-EG")
+      };
+      profiles.push(newProfile);
+      saveProfiles(profiles);
+
+      currentProfileId = newProfile.id;
+      startActiveExamQuestion();
+    }
+
+    function handleResumeStudyClick() {
+      const profiles = getProfiles();
+      const activeList = profiles.filter((p) => !p.completed);
+      if (activeList.length === 0) {
+        openNewStudentScreen();
+        return;
+      }
+      if (activeList.length === 1) {
+        currentProfileId = activeList[0].id;
+        startActiveExamQuestion();
+        return;
+      }
+
+      // إذا كان هناك أكثر من طالب (مثل الإخوة التوأم) يختار الطالب اسمه
+      const wrap = document.getElementById("profiles-list-container");
+      wrap.innerHTML = "";
+      activeList.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "profile-card";
+        card.innerHTML = `
+          <div>
+            <strong style="font-size:16px; color:#0f172a;">${escapeHtml(p.name)}</strong>
+            <div style="font-size:13px; color:#475569; margin-top:4px;">
+              متوقف عند: الامتحان ${p.examIdx + 1} من 5 — السؤال رقم ${p.qIdx + 1}
+            </div>
+          </div>
+          <span class="badge">اضغط للإكمال ←</span>
+        `;
+        card.addEventListener("click", () => {
+          currentProfileId = p.id;
+          startActiveExamQuestion();
+        });
+        wrap.appendChild(card);
+      });
+      showScreen("screen-select-student");
+    }
+
+    function getCurrentProfile() {
+      const profiles = getProfiles();
+      return profiles.find((p) => p.id === currentProfileId) || null;
+    }
+
+    function updateCurrentProfile(mutatorFn) {
+      const profiles = getProfiles();
+      const idx = profiles.findIndex((p) => p.id === currentProfileId);
+      if (idx === -1) return null;
+      mutatorFn(profiles[idx]);
+      profiles[idx].updatedAt = new Date().toLocaleString("ar-EG");
+      saveProfiles(profiles);
+      return profiles[idx];
+    }
+
+    // =========================================================
+    // تشغيل الأسئلة والتنقل بينها
+    // =========================================================
+    function startActiveExamQuestion() {
+      const profile = getCurrentProfile();
+      if (!profile) {
+        refreshHomeAndShow();
+        return;
+      }
+      const bank = getExamsBank();
+      const exam = bank[profile.examIdx];
+      if (!exam) {
+        finishAllFiveExams(profile);
+        return;
+      }
+      const qObj = exam.questions[profile.qIdx];
+      if (!qObj) {
+        handleEndOfSingleExam(profile);
+        return;
+      }
+
+      const totalQ = exam.questions.length;
+      document.getElementById("quiz-student-label").textContent = `الطالب: ${profile.name}`;
+      document.getElementById("quiz-exam-title-badge").textContent = exam.title;
+      document.getElementById("quiz-counter-badge").textContent = `سؤال ${profile.qIdx + 1} من ${totalQ}`;
+      document.getElementById("quiz-progress-bar").style.width = `${(profile.qIdx / totalQ) * 100}%`;
+
+      const typeNames = {
+        mcq: "أولًا: اختر الإجابة الصحيحة",
+        term: "ثانيًا: اكتب المصطلح العلمي",
+        match: "ثالثًا: صل من العمود (أ) ما يناسبه من العمود (ب)",
+        why: "رابعًا: علل لما يأتي (تقييم ذكي يراعي الصياغة والأخطاء الإملائية)"
+      };
+      document.getElementById("q-type-label").textContent = typeNames[qObj.type] || "سؤال";
+      document.getElementById("q-text").textContent = `${profile.qIdx + 1}. ${qObj.q}`;
+      document.getElementById("quiz-err-msg").innerHTML = "";
+
+      const area = document.getElementById("q-answer-area");
+      area.innerHTML = "";
+
+      if (qObj.type === "mcq") {
+        const listDiv = document.createElement("div");
+        listDiv.className = "options-list";
+        qObj.options.forEach((opt, i) => {
+          const lbl = document.createElement("label");
+          lbl.className = "option-item";
+          lbl.innerHTML = `
+            <input type="radio" name="mcqOpt" value="${i}" />
+            <span>${escapeHtml(opt)}</span>
+          `;
+          listDiv.appendChild(lbl);
+        });
+        area.appendChild(listDiv);
+      } else if (qObj.type === "term") {
+        area.innerHTML = `
+          <input type="text" id="term-answer-input" placeholder="اكتب المصطلح العلمي هنا..." autocomplete="off" />
+        `;
+      } else if (qObj.type === "match") {
+        const grid = document.createElement("div");
+        grid.className = "match-grid";
+        qObj.leftItems.forEach((leftText, rowIdx) => {
+          const row = document.createElement("div");
+          row.className = "match-row";
+          let optionsHtml = `<option value="">-- اختر الإجابة المناسبة --</option>`;
+          qObj.rightOptions.forEach((rText, optIdx) => {
+            optionsHtml += `<option value="${optIdx}">${escapeHtml(rText)}</option>`;
+          });
+          row.innerHTML = `
+            <div class="match-left">${escapeHtml(leftText)}</div>
+            <div><select id="match-select-${rowIdx}" style="margin:0;">${optionsHtml}</select></div>
+          `;
+          grid.appendChild(row);
+        });
+        area.appendChild(grid);
+      } else if (qObj.type === "why") {
+        area.innerHTML = `
+          <textarea id="why-answer-input" placeholder="اكتب تفسيرك العلمي بأسلوبك هنا..."></textarea>
+        `;
+      }
+
+      document.getElementById("btn-next-q").textContent =
+        profile.qIdx === totalQ - 1 ? "إنهاء هذا الامتحان" : "السؤال التالي";
+
+      showScreen("screen-quiz");
+    }
+
+    function submitCurrentQuestion() {
+      const profile = getCurrentProfile();
+      if (!profile) return;
+      const bank = getExamsBank();
+      const exam = bank[profile.examIdx];
+      const qObj = exam.questions[profile.qIdx];
+
+      let capturedAnswer = null;
+
+      if (qObj.type === "mcq") {
+        const checked = document.querySelector('input[name="mcqOpt"]:checked');
+        if (!checked) {
+          document.getElementById("quiz-err-msg").innerHTML = '<div class="msg msg-err">اختر إجابة أولًا قبل الانتقال.</div>';
+          return;
+        }
+        capturedAnswer = parseInt(checked.value, 10);
+      } else if (qObj.type === "term") {
+        const val = document.getElementById("term-answer-input").value.trim();
+        if (!val) {
+          document.getElementById("quiz-err-msg").innerHTML = '<div class="msg msg-err">اكتب المصطلح العلمي أولًا.</div>';
+          return;
+        }
+        capturedAnswer = val;
+      } else if (qObj.type === "match") {
+        const selectedArr = [];
+        for (let i = 0; i < qObj.leftItems.length; i++) {
+          const selVal = document.getElementById(`match-select-${i}`).value;
+          if (selVal === "") {
+            document.getElementById("quiz-err-msg").innerHTML = '<div class="msg msg-err">أكمل توصيل جميع العناصر أولًا.</div>';
+            return;
+          }
+          selectedArr.push(parseInt(selVal, 10));
+        }
+        capturedAnswer = selectedArr;
+      } else if (qObj.type === "why") {
+        const val = document.getElementById("why-answer-input").value.trim();
+        if (!val) {
+          document.getElementById("quiz-err-msg").innerHTML = '<div class="msg msg-err">اكتب إجابة سؤال علل أولًا.</div>';
+          return;
+        }
+        capturedAnswer = val;
+      }
+
+      const updated = updateCurrentProfile((p) => {
+        if (!Array.isArray(p.answersByExam[p.examIdx])) {
+          p.answersByExam[p.examIdx] = [];
+        }
+        p.answersByExam[p.examIdx][p.qIdx] = capturedAnswer;
+        p.qIdx += 1;
+      });
+
+      if (updated.qIdx < exam.questions.length) {
+        startActiveExamQuestion();
+      } else {
+        handleEndOfSingleExam(updated);
+      }
+    }
+
+    function pauseAndGoHome() {
+      refreshHomeAndShow();
+    }
+
+    function handleEndOfSingleExam(profile) {
+      const bank = getExamsBank();
+      const finishedExamNumber = profile.examIdx + 1;
+
+      if (profile.examIdx < bank.length - 1) {
+        const nextExamIndex = profile.examIdx + 1;
+        updateCurrentProfile((p) => {
+          p.examIdx = nextExamIndex;
+          p.qIdx = 0;
+        });
+
+        const nextExam = bank[nextExamIndex];
+        document.getElementById("trans-title").textContent = `أنهيت الامتحان رقم (${finishedExamNumber}) بنجاح!`;
+        document.getElementById("trans-desc").textContent =
+          `المرحلة القادمة هي: ${nextExam.title}. هل أنت مستعد لمواصلة التحدي؟`;
+        document.getElementById("btn-start-next-exam").textContent = `ابدأ ${nextExam.title}`;
+        showScreen("screen-exam-transition");
+      } else {
+        finishAllFiveExams(profile);
+      }
+    }
+
+    function continueToNextExam() {
+      startActiveExamQuestion();
+    }
+
+    // =========================================================
+    // التشفير وإنشاء الرابط النهائي وعرض التقييم الذكي
+    // =========================================================
+    function encodeResultPayload(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const token = btoa(unescape(encodeURIComponent(SECRET_SALT + "::" + jsonStr)));
+      return encodeURIComponent(token);
+    }
+
+    function decodeResultPayload(encodedToken) {
+      try {
+        const decoded = decodeURIComponent(encodedToken);
+        const raw = decodeURIComponent(escape(atob(decoded)));
+        const prefix = SECRET_SALT + "::";
+        if (!raw.startsWith(prefix)) return null;
+        return JSON.parse(raw.slice(prefix.length));
+      } catch {
+        return null;
+      }
+    }
+
+    function finishAllFiveExams(profile) {
+      const completedProfile = updateCurrentProfile((p) => {
+        p.completed = true;
+      }) || profile;
+
+      const payload = {
+        name: completedProfile.name,
+        answersByExam: completedProfile.answersByExam,
+        time: new Date().toLocaleString("ar-EG")
+      };
+
+      const token = encodeResultPayload(payload);
+      const baseUrl = window.location.href.split("#")[0];
+      const finalUrl = `${baseUrl}#sci_result=${token}`;
+
+      const computed = computeFullEvaluation(completedProfile.answersByExam);
+
+      saveRecord({
+        id: Date.now(),
+        name: completedProfile.name,
+        scoreText: `${computed.totalEarned} / ${computed.totalMax}`,
+        percent: computed.percent,
+        time: payload.time,
+        link: finalUrl
+      });
+
+      document.getElementById("final-result-link").textContent = finalUrl;
+      showScreen("screen-finish");
+    }
+
+    function copyLinkAndGoHome() {
+      const linkText = document.getElementById("final-result-link").textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(linkText).catch(() => {});
+      }
+      window.location.hash = "";
+      refreshHomeAndShow();
+    }
+
+    function openFinalLinkNow() {
+      const linkText = document.getElementById("final-result-link").textContent.trim();
+      const hashPart = linkText.split("#")[1] || "";
+      if (hashPart) {
+        window.location.hash = hashPart;
+        checkHashForResult();
+      }
+    }
+
+    function computeFullEvaluation(answersByExam) {
+      const bank = getExamsBank();
+      let totalEarned = 0;
+      let totalMax = 0;
+      const examsSummary = [];
+      const allReviews = [];
+
+      bank.forEach((exam, eIdx) => {
+        let examEarned = 0;
+        const examMax = exam.questions.length;
+        const stuExamAns = (answersByExam && answersByExam[eIdx]) || [];
+
+        exam.questions.forEach((qObj, qIdx) => {
+          const ev = evaluateSingleQuestion(qObj, stuExamAns[qIdx]);
+          examEarned += ev.earned;
+          totalEarned += ev.earned;
+          totalMax += ev.max;
+          allReviews.push({
+            examTitle: `الامتحان ${eIdx + 1}`,
+            qNum: qIdx + 1,
+            qText: qObj.q,
+            ...ev
+          });
+        });
+
+        examsSummary.push({
+          title: `الامتحان ${eIdx + 1}`,
+          earned: examEarned,
+          max: examMax
+        });
+      });
+
+      const percent = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      return { totalEarned, totalMax, percent, examsSummary, allReviews };
+    }
+
+    function checkHashForResult() {
+      const h = window.location.hash || "";
+      if (!h.startsWith("#sci_result=")) return;
+
+      const token = h.slice("#sci_result=".length);
+      const data = decodeResultPayload(token);
+      if (!data) return;
+
+      const evalReport = computeFullEvaluation(data.answersByExam);
+      let gradeRank = "ممتاز — جاهز لتقفيل امتحان العلوم!";
+      if (evalReport.percent < 50) gradeRank = "يحتاج مراجعة مركزة قبل الامتحان";
+      else if (evalReport.percent < 75) gradeRank = "جيد — راجع نقاط علل والمصطلحات أدناه";
+      else if (evalReport.percent < 90) gradeRank = "جيد جدًا — أداء قوي جدًا";
+
+      document.getElementById("result-hero-container").innerHTML = `
+        <div class="score-hero">
+          <div style="font-size:16px; font-weight:800; color:#0f172a;">الطالب: ${escapeHtml(data.name)}</div>
+          <div class="big-score">${evalReport.totalEarned} من ${evalReport.totalMax} (${evalReport.percent}%)</div>
+          <div style="font-size:16px; font-weight:800; color:#047857;">التقدير العام: ${gradeRank}</div>
+          <div style="font-size:12.5px; color:#475569; margin-top:6px;">تاريخ التسليم: ${escapeHtml(data.time)}</div>
+        </div>
+      `;
+
+      const breakdownEl = document.getElementById("result-exams-breakdown");
+      breakdownEl.innerHTML = evalReport.examsSummary
+        .map(
+          (ex) => `
+          <div class="mini-stat">
+            <strong style="display:block; color:#0369a1;">${ex.title}</strong>
+            <span style="font-size:17px; font-weight:900;">${ex.earned} / ${ex.max}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const reviewEl = document.getElementById("result-detailed-review");
+      reviewEl.innerHTML = evalReport.allReviews
+        .map(
+          (r) => `
+          <div class="review-card ${r.status}">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong>[${r.examTitle} - س${r.qNum}] ${escapeHtml(r.qText)}</strong>
+              <span class="badge">${r.earned} / ${r.max}</span>
+            </div>
+            <div style="font-size:13.5px; color:#334155; margin-bottom:4px;">
+              <strong>إجابتك:</strong> ${escapeHtml(r.userDisplay)}
+            </div>
+            <div style="font-size:13.5px; color:#047857; margin-bottom:4px;">
+              <strong>الإجابة النموذجية:</strong> ${escapeHtml(r.correctDisplay)}
+            </div>
+            <div style="font-size:12.5px; color:#64748b;">${escapeHtml(r.note)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      showScreen("screen-result-view");
+    }
+
+    function clearHashAndGoHome() {
+      window.location.hash = "";
+      refreshHomeAndShow();
+    }
+
+    // =========================================================
+    // الإعدادات، القوائم، وتعديل الأسئلة
+    // =========================================================
+    let pendingAuthTarget = null;
+
+    function openAuthModal(target) {
+      pendingAuthTarget = target;
+      document.getElementById("auth-input").value = "";
+      document.getElementById("auth-msg").innerHTML = "";
+      showScreen("screen-auth");
+    }
+
+    function verifyAuth() {
+      const entered = document.getElementById("auth-input").value.trim();
+      if (entered !== getPassword()) {
+        document.getElementById("auth-msg").innerHTML = '<div class="msg msg-err">الباسوورد غير صحيح.</div>';
+        return;
+      }
+      if (pendingAuthTarget === "q-editor") {
+        renderEditor();
+        showScreen("screen-q-editor");
+      } else if (pendingAuthTarget === "change-pass") {
+        document.getElementById("new-pass-input").value = "";
+        document.getElementById("confirm-pass-input").value = "";
+        document.getElementById("change-pass-msg").innerHTML = "";
+        showScreen("screen-change-pass");
+      } else if (pendingAuthTarget === "lists") {
+        renderListsTable();
+        showScreen("screen-lists");
+      }
+    }
+
+    function updatePassword() {
+      const p1 = document.getElementById("new-pass-input").value.trim();
+      const p2 = document.getElementById("confirm-pass-input").value.trim();
+      const msg = document.getElementById("change-pass-msg");
+      if (p1.length < 3) {
+        msg.innerHTML = '<div class="msg msg-err">اكتب باسوورد لا يقل عن 3 أحرف.</div>';
+        return;
+      }
+      if (p1 !== p2) {
+        msg.innerHTML = '<div class="msg msg-err">الباسوورد غير متطابق.</div>';
+        return;
+      }
+      setPassword(p1);
+      msg.innerHTML = '<div class="msg msg-ok">تم تحديث الباسوورد بنجاح.</div>';
+    }
+
+    let selectedEditorExamIdx = 0;
+
+    function renderEditor() {
+      const bank = getExamsBank();
+      const exam = bank[selectedEditorExamIdx];
+      const container = document.getElementById("editor-container");
+      document.getElementById("editor-msg").innerHTML = "";
+
+      let html = `
+        <label>اختر الامتحان:</label>
+        <select onchange="selectedEditorExamIdx = parseInt(this.value,10); renderEditor();">
+          ${bank.map((ex, i) => `<option value="${i}" ${i === selectedEditorExamIdx ? "selected" : ""}>${escapeHtml(ex.title)}</option>`).join("")}
+        </select>
+      `;
+
+      exam.questions.forEach((qObj, idx) => {
+        html += `<div class="edit-q-box"><strong>سؤال ${idx + 1} (${qObj.type})</strong>`;
+        html += `<input type="text" id="ed-q-${idx}" value="${escapeHtml(qObj.q)}" />`;
+        if (qObj.type === "mcq") {
+          qObj.options.forEach((o, oi) => {
+            html += `<input type="text" id="ed-opt-${idx}-${oi}" value="${escapeHtml(o)}" />`;
+          });
+        } else if (qObj.type === "term") {
+          html += `<label>المصطلحات المقبولة (افصل بفاصلة):</label>`;
+          html += `<input type="text" id="ed-terms-${idx}" value="${escapeHtml(qObj.acceptedTerms.join("، "))}" />`;
+        } else if (qObj.type === "why") {
+          html += `<label>الإجابة النموذجية:</label>`;
+          html += `<textarea id="ed-why-${idx}">${escapeHtml((qObj.modelAnswers && qObj.modelAnswers[0]) || "")}</textarea>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function saveEditedExamQuestions() {
+      const bank = getExamsBank();
+      const exam = bank[selectedEditorExamIdx];
+      exam.questions.forEach((qObj, idx) => {
+        const qVal = document.getElementById(`ed-q-${idx}`).value.trim();
+        if (qVal) qObj.q = qVal;
+        if (qObj.type === "mcq") {
+          qObj.options = qObj.options.map((_, oi) => document.getElementById(`ed-opt-${idx}-${oi}`).value.trim());
+        } else if (qObj.type === "term") {
+          const rawTerms = document.getElementById(`ed-terms-${idx}`).value.split(/[،,]/).map((s) => s.trim()).filter(Boolean);
+          if (rawTerms.length) qObj.acceptedTerms = rawTerms;
+        } else if (qObj.type === "why") {
+          const wVal = document.getElementById(`ed-why-${idx}`).value.trim();
+          if (wVal) qObj.modelAnswers = [wVal];
+        }
+      });
+      setExamsBank(bank);
+      document.getElementById("editor-msg").innerHTML = '<div class="msg msg-ok">تم حفظ تعديلات الأسئلة بنجاح.</div>';
+    }
+
+    function resetDefaultBank() {
+      setExamsBank(JSON.parse(JSON.stringify(DEFAULT_EXAMS_DATA)));
+      renderEditor();
+      document.getElementById("editor-msg").innerHTML = '<div class="msg msg-ok">تمت استعادة أسئلة العلوم الأصلية.</div>';
+    }
+
+    function renderListsTable() {
+      const records = getRecords();
+      const wrap = document.getElementById("lists-table-wrap");
+      if (!records.length) {
+        wrap.innerHTML = '<div class="msg msg-info">لا توجد نتائج مكتملة بعد. تظهر هنا روابط الطلاب فور إنهاء الامتحان الخامس.</div>';
+        return;
+      }
+
+      let html = `
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم الثلاثي</th>
+                <th>الدرجة</th>
+                <th>التاريخ</th>
+                <th>رابط النتيجة والتصحيح</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+      records.forEach((r, i) => {
+        html += `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.scoreText)} (${r.percent}%)</td>
+            <td>${escapeHtml(r.time)}</td>
+            <td style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
+              <a href="${escapeHtml(r.link)}" style="color:#0284c7;" onclick="openSavedRecordLink(event, '${escapeHtml(r.link)}')">فتح رابط النتيجة</a>
+            </td>
+          </tr>
+        `;
+      });
+      html += "</tbody></table></div>";
+      wrap.innerHTML = html;
+    }
+
+    function openSavedRecordLink(e, url) {
+      e.preventDefault();
+      const hashPart = url.split("#")[1] || "";
+      if (hashPart) {
+        window.location.hash = hashPart;
+        checkHashForResult();
+      }
+    }
+
+    function clearAllRecords() {
+      localStorage.removeItem(STORAGE_KEYS.RECORDS);
+      localStorage.removeItem(STORAGE_KEYS.PROFILES);
+      renderListsTable();
+      refreshHomeScreen();
+    }
+
+    function changeLanguage(lang) {
+      localStorage.setItem(STORAGE_KEYS.LANG, lang);
+    }
+
+    window.addEventListener("hashchange", checkHashForResult);
+
+    getExamsBank();
+    refreshHomeScreen();
+    checkHashForResult();
+  </script>
+</body>
+</html>
